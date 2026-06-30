@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baburao Portfolio</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+background:#001f4d;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+}
+
+.logo span{
+color:#00aaff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+position:relative;
+padding-bottom:5px;
+}
+
+nav ul li a:hover{
+color:#00aaff;
+}
+
+nav ul li a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:0;
+width:0;
+height:3px;
+background:white;
+transition:0.4s;
+}
+
+nav ul li a:hover::after{
+width:100%;
+}
+
+.hero{
+background:#001f4d;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:60px;
+padding:50px;
+flex-wrap:wrap;
+}
+
+.hero img{
+width:280px;
+height:280px;
+border-radius:50%;
+border:5px solid #00aaff;
+object-fit:cover;
+}
+
+.hero-text h1{
+font-size:55px;
+margin:10px 0;
+}
+
+.hero-text h2{
+color:#00aaff;
+margin-bottom:20px;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#00aaff;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+section{
+padding:80px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+color:#001f4d;
+}
+
+.card{
+background:white;
+padding:25px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.skill{
+margin:20px 0;
+}
+
+.bar{
+height:12px;
+background:#ddd;
+border-radius:20px;
+margin-top:8px;
+}
+
+.fill{
+height:100%;
+background:#00aaff;
+border-radius:20px;
+}
+
+.html{width:90%;}
+.css{width:85%;}
+.c{width:80%;}
+.js{width:70%;}
+
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:600px;
+margin:auto;
+}
+
+input,textarea{
+padding:12px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:12px;
+background:#001f4d;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+footer{
+background:#001f4d;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+.card{
+    animation:fadeUp 1s ease;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 25px rgba(0,170,255,0.3);
+}
+
+.hero img{
+    animation:float 3s ease-in-out infinite;
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#001f4d;
+}
+
+.fill{
+    animation:loadBar 2s ease;
+}
+
+@keyframes loadBar{
+    from{
+        width:0;
+    }
+}
+.certificate-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.certificate-card{
+background:white;
+width:320px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.4s;
+}
+
+.certificate-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 25px rgba(0,170,255,0.3);
+}
+
+.certificate-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+.certificate-card h3{
+color:#001f4d;
+margin-bottom:10px;
+}
+#projects .card{
+display:flex;
+align-items:center;
+gap:25px;
+padding:25px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:25px;
+}
+
+#projects .card img{
+width:250px;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+flex-shrink:0;
+}
+
+.project-content{
+flex:1;
+}
+
+#projects .card h3{
+font-size:28px;
+color:#001f4d;
+margin-bottom:10px;
+}
+
+#projects .card p{
+font-size:18px;
+line-height:1.6;
+}
+
+@media(max-width:768px){
+#projects .card{
+flex-direction:column;
+text-align:center;
+}
+
+#projects .card img{
+width:100%;
+max-width:300px;
+}
+}
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+margin-top:15px;
+}
+
+.hero{
+text-align:center;
+}
+
+.hero-text h1{
+font-size:40px;
+}
+
+.hero img{
+width:220px;
+height:220px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#resume">Resume</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+
+<img src="image.jpg" alt="Profile">
+
+<div class="hero-text">
+<h3>Hello, I'm</h3>
+<h1>Pooja Vanjari</h1>
+<h2>Student | Programmer</h2>
+
+<p>
+Welcome to my personal portfolio website.
+I am passionate about programming and web development.
+</p>
+
+<a href="resume.jpg" class="btn">Download Resume</a>
+</div>
+
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+
+<div class="card">
+<p>
+I am a passionate and dedicated student with a strong interest in programming and web development. Currently, I am learning C Programming, HTML, CSS, and JavaScript while continuously improving my technical and problem-solving skills. I enjoy creating websites, developing projects, and exploring new technologies. My goal is to build a successful career in the IT industry by gaining practical experience, enhancing my knowledge, and contributing to innovative solutions.
+</p>
+</div>
+</section>
+
+<section id="education">
+    <h2 class="section-title">🎓 Education</h2>
+
+    <div class="card">
+        <h3>Diploma in Information Technology (Third Year)</h3>
+        <p><strong>Shri Siddheshwar Women's Polytechnic, Solapur</strong></p>
+        <p>2024 – 2027</p>
+    </div>
+
+    <div class="card">
+        <h3>Secondary School Certificate (SSC)</h3>
+        <p><strong>Madhyamik Ashram Shala, Hanjagi</strong></p>
+        <p>Maharashtra State Board</p>
+        <p>Passed in 2024</p>
+        <p><strong>Percentage: 86.40%</strong></p>
+    </div>
+</section>
+<section id="skills">
+<h2 class="section-title">Skills</h2>
+
+<div class="skill">
+<p>HTML - 85%</p>
+<div class="bar">
+<div class="fill html"></div>
+</div>
+</div>
+
+<div class="skill">
+<p>CSS - 50%</p>
+<div class="bar">
+<div class="fill css"></div>
+</div>
+</div>
+
+<div class="skill">
+<p>C Programming - 75%</p>
+<div class="bar">
+<div class="fill c"></div>
+</div>
+</div>
+
+<div class="skill">
+<p>C++ - 80%</p>
+<div class="bar">
+<div class="fill js"></div>
+</div>
+</div>
+
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+
+<div class="card">
+
+<img src="bankm.jpg" alt="Bank Management System">
+
+<div class="project-content">
+<h3>Bank Management System</h3>
+<p>
+Developed using C Programming. The system manages customer accounts,
+deposits, withdrawals, and balance details efficiently.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="hospital.jpg" alt="Hospital Management System">
+
+<div class="project-content">
+<h3>Hospital Management System</h3>
+<p>
+Developed using c++.
+The system manages patient records, appointments, doctors,
+and hospital operations efficiently.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="certificates">
+<h2 class="section-title">My Certificates</h2>
+
+<div class="certificate-container">
+
+<div class="certificate-card">
+<img src="pythoncer.jpg" alt="Certificate 1">
+<h3>Basics of Python</h3>
+<p>Successfully completed the Basics of Python course.</p>
+<p><strong>Issued by:</strong> Infosys Springboard</p>
+<p><strong>Year:</strong> 2026</p>
+</div>
+
+<div class="certificate-card">
+<img src="infor.jpg" alt="Certificate 2">
+<h3>Information Security</h3>
+<p>Successfully completed the Information Security course.</p>
+<p><strong>Issued by:</strong> Infosys Springboard</p>
+<p><strong>Year:</strong> 2026</p>
+</div>
+
+<div class="certificate-card">
+<img src="IBMcer.jpg" alt="Certificate 3">
+<h3>Getting Started with Artificial Intelligence</h3>
+<p>Completed Artificial Intelligence Fundamentals courses</p>
+<p><strong>Issued by:</strong> IBM SkillsBuild</p>
+<p><strong>Year:</strong> 2026</p>
+</div>
+
+<div class="certificate-card">
+<img src="DACHIVEcertificate.jpg" alt="Certificate 4">
+<h3>Business Intelligence Solutions</h3>
+<p>Completed Business Intelligence Course</p>
+<p><strong>Issued by:</strong> MindLuster</p>
+<p><strong>Year:</strong> 2025</p>
+</div>
+
+</div>
+</section>
+
+<section id="resume">
+    <h2 class="section-title">Resume</h2>
+
+    <div style="text-align:center;">
+        <a href="resume.jpg" class="btn">
+            View Resume
+        </a>
+    </div>
+</section>
+<section id="contact">
+<h2 class="section-title">Contact Me</h2>
+
+<form action="contact1.php" method="POST">
+
+<input type="text" name="name" placeholder="Name">
+
+<input type="email" name="email" placeholder="Email">
+
+<textarea name="message" rows="5" placeholder="Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>© 2026 Pooja Vanjari | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
