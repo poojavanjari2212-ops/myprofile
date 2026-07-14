@@ -25,57 +25,58 @@ top:0;
 z-index:1000;
 }
 
-nav{
+.navbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
 padding:15px 8%;
+background:#001f4d;
+position:relative;
 }
 
+
 .logo{
-font-size:28px;
-font-weight:bold;
-color:white;
+    font-size:28px;
+    font-weight:bold;
+    color:white;
 }
 
 .logo span{
-color:#00aaff;
+    color:white;
 }
 
-nav ul{
+.menu{
 display:flex;
-list-style:none;
+align-items:center;
+gap:25px;
 }
 
-nav ul li{
-margin-left:25px;
-}
 
-nav ul li a{
+.menu a{
 text-decoration:none;
 color:white;
 font-weight:bold;
 position:relative;
-padding-bottom:5px;
 }
 
-nav ul li a:hover{
+
+.menu a:hover{
 color:#00aaff;
 }
 
-nav ul li a::after{
-content:"";
-position:absolute;
-left:0;
-bottom:0;
-width:0;
-height:3px;
-background:white;
-transition:0.4s;
+
+.login-btn{
+background:#00aaff;
+padding:8px 18px;
+border-radius:20px;
 }
 
-nav ul li a:hover::after{
-width:100%;
+
+.hamburger{
+display:none;
+font-size:30px;
+color:white;
+cursor:pointer;
 }
 
 .hero{
@@ -238,49 +239,167 @@ padding:20px;
         width:0;
     }
 }
-@media(max-width:768px){
-
-nav{
-flex-direction:column;
+.certificate-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
 }
 
-nav ul{
-flex-wrap:wrap;
-justify-content:center;
-margin-top:15px;
+.certificate-card{
+background:white;
+width:320px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.4s;
+}
+
+.certificate-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 25px rgba(0,170,255,0.3);
+}
+
+.certificate-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+.certificate-card h3{
+color:#001f4d;
+margin-bottom:10px;
+}
+#projects .card{
+display:flex;
+align-items:center;
+gap:25px;
+padding:25px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:25px;
+}
+
+#projects .card img{
+width:250px;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+flex-shrink:0;
+}
+
+.project-content{
+flex:1;
+}
+
+#projects .card h3{
+font-size:28px;
+color:#001f4d;
+margin-bottom:10px;
+}
+
+#projects .card p{
+font-size:18px;
+line-height:1.6;
+}
+
+@media screen and (max-width:768px){
+
+.navbar{
+    padding:15px 20px;
+}
+
+.hamburger{
+    display:block;
+}
+
+.menu{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#001f4d;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    padding:20px 0;
+}
+
+.menu.active{
+    display:flex;
 }
 
 .hero{
-text-align:center;
-}
-
-.hero-text h1{
-font-size:40px;
+    flex-direction:column;
+    text-align:center;
+    padding:40px 20px;
+    gap:30px;
 }
 
 .hero img{
-width:220px;
-height:220px;
+    width:220px;
+    height:220px;
 }
+
+.hero-text h1{
+    font-size:38px;
 }
+
+.hero-text h2{
+    font-size:24px;
+}
+
+.hero-text p{
+    font-size:16px;
+}
+
+#projects .card{
+    flex-direction:column;
+}
+
+#projects .card img{
+    width:100%;
+    height:auto;
+}
+
+.certificate-card{
+    width:100%;
+}
+
+}
+
+
+
+
 </style>
 </head>
 
 <body>
 
 <header>
-<nav>
+<nav class="navbar">
+    <div class="logo">
+    Baburav <span>Portfolio</span>
+</div>
+    <div class="menu" id="menu">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certificates">Certificates</a>
+<a href="#resume">Resume</a>
+<a href="#contact">Contact</a>
+    </div>
 
-
-<ul>
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#resume">Resume</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+    <div class="hamburger" onclick="toggleMenu()">
+        ☰
+    </div>
 </nav>
 </header>
 
@@ -298,7 +417,7 @@ Welcome to my personal portfolio website.
 I am passionate about programming and web development.
 </p>
 
-<a href="#" class="btn">Download Resume</a>
+<a href="resume.jpg" class="btn">Download Resume</a>
 </div>
 
 </section>
@@ -367,15 +486,74 @@ I am a passionate and dedicated student with a strong interest in programming an
 <h2 class="section-title">Projects</h2>
 
 <div class="card">
+
+<img src="bankm.jpg" alt="Bank Management System">
+
+<div class="project-content">
 <h3>Bank Management System</h3>
-<p>Project developed using C Programming.</p>
+<p>
+Developed using C Programming. The system manages customer accounts,
+deposits, withdrawals, and balance details efficiently.
+</p>
+</div>
+
 </div>
 
 <div class="card">
+
+<img src="hospital.jpg" alt="Hospital Management System">
+
+<div class="project-content">
 <h3>Hospital Management System</h3>
-<p> A project developed to manage hospital operations efficiently, including patient records, doctor information, appointments, and other healthcare-related services in an organized manner.</p>
+<p>
+Developed using c++.
+The system manages patient records, appointments, doctors,
+and hospital operations efficiently.
+</p>
 </div>
 
+</div>
+
+</section>
+
+<section id="certificates">
+<h2 class="section-title">My Certificates</h2>
+
+<div class="certificate-container">
+
+<div class="certificate-card">
+<img src="pythoncer.jpg" alt="Certificate 1">
+<h3>Basics of Python</h3>
+<p>Successfully completed the Basics of Python course.</p>
+<p><strong>Issued by:</strong> Infosys Springboard</p>
+<p><strong>Year:</strong> 2026</p>
+</div>
+
+<div class="certificate-card">
+<img src="infor.jpg" alt="Certificate 2">
+<h3>Information Security</h3>
+<p>Successfully completed the Information Security course.</p>
+<p><strong>Issued by:</strong> Infosys Springboard</p>
+<p><strong>Year:</strong> 2026</p>
+</div>
+
+<div class="certificate-card">
+<img src="IBMcer.jpg" alt="Certificate 3">
+<h3>Getting Started with Artificial Intelligence</h3>
+<p>Completed Artificial Intelligence Fundamentals courses</p>
+<p><strong>Issued by:</strong> IBM SkillsBuild</p>
+<p><strong>Year:</strong> 2026</p>
+</div>
+
+<div class="certificate-card">
+<img src="DACHIVEcertificate.jpg" alt="Certificate 4">
+<h3>Business Intelligence Solutions</h3>
+<p>Completed Business Intelligence Course</p>
+<p><strong>Issued by:</strong> MindLuster</p>
+<p><strong>Year:</strong> 2025</p>
+</div>
+
+</div>
 </section>
 
 <section id="resume">
@@ -402,6 +580,15 @@ I am a passionate and dedicated student with a strong interest in programming an
 <footer>
 <p>© 2026 Pooja Vanjari | All Rights Reserved</p>
 </footer>
+<script>
 
+function toggleMenu(){
+
+    document.getElementById("menu")
+    .classList.toggle("active");
+
+}
+
+</script>
 </body>
 </html>
